@@ -34,14 +34,14 @@ var PLAYBOOK = {
     questions: ['Which decisions should this dashboard support?', 'Where does the data live today, and who updates it?', 'How long does the current report take to build each week?', 'Which numbers do people argue about?', 'Who will look at it, and how often?']
   },
   'Market Research & Business Strategy': {
-    proof: 'The Glück Bistro (client): positioning, acquisition and retention system, unit economics and a weekly KPI system (modelled projections). Gatorade GTM study, 159 responses (academic). China+1 framework (self-directed).',
+    proof: 'The Glück Bistro (client): positioning, acquisition and retention system, unit economics and a weekly KPI system (modelled projections). Gatorade GTM study, 159 responses (academic). China+1 framework (self-directed). Luxury fashion and FMCG (Dabur vs Patanjali) sector analyses (academic group projects).',
     questions: ['What decision does this research need to support?', 'Who is the customer, and what do we already know about them?', 'What does success look like in numbers?', 'What budget and timeline are we working within?', 'What has been tried before?']
   },
   'Political Research, Public Policy & Geopolitical Analysis': {
     proof: 'Three self-directed political writing samples (Oct 2026): BMC accountability, Maharashtra drought response vs council polls, India\'s strategic autonomy; each with a source list. Governance-first, non-partisan.',
     questions: ['What is the output: article, policy brief, election research or a governance report?', 'Who is the audience, and where will it be published or used?', 'What is the deadline, and how current must the facts be?', 'Are there positions or parties the piece must not take sides on?', 'How will sources be cited, and who signs off before it goes out?']
   },
-  'Not sure yet - help me decide': {
+  'Not sure yet, help me decide': {
     proof: 'Start with the free Workflow Audit: map the process first, then pick the service.',
     questions: ['What is the one process costing you the most time?', 'What happens when it goes wrong?', 'Who is affected, inside and outside the team?', 'What tools are involved?', 'What would "fixed" look like?']
   }
@@ -167,7 +167,7 @@ function briefData(event, invitee, tz) {
   var n = parseNotes(qa);
   var t = fmt_(event.start_time, tz);
   var mins = Math.round((new Date(event.end_time) - new Date(event.start_time)) / 60000);
-  var play = PLAYBOOK[n.service] || PLAYBOOK['Not sure yet - help me decide'];
+  var play = PLAYBOOK[n.service] || PLAYBOOK['Not sure yet, help me decide'];
   return {
     name: invitee.name || '(no name)', email: invitee.email || '', company: n.company, phone: n.phone,
     service: n.service || 'Not stated', problem: n.problem || '(not given)', when: t.when, dateShort: t.short,

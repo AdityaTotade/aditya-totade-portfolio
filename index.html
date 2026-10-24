@@ -784,7 +784,7 @@
   /* v16: political writing */
   .writing { background: var(--cream); padding: 130px 0 120px; }
   .writing .section-top p { color: var(--muted); }
-  .essays { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .essays { list-style: none; margin: 48px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
   .essay { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 28px 26px; display: flex; flex-direction: column; gap: 14px; transition: transform .3s var(--ease), box-shadow .3s ease; }
   .essay:hover { transform: translateY(-3px); box-shadow: 0 14px 30px rgba(0,0,0,.07); }
   .essay-k { font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: #8a2424; font-weight: 600; }
@@ -796,6 +796,47 @@
   .essay-links a { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
   .svc-proof a { color: var(--ink); font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
   @media (max-width: 980px) { .essays { grid-template-columns: 1fr; } .writing { padding: 90px 0 80px; } }
+
+  /* v18: no cut-out photo in the hero; a small headshot beside the intro line instead */
+  .hero::after { display: none; }
+  .hero-eyebrow { display: flex; align-items: center; gap: 14px; }
+  .hero-eyebrow picture { display: block; flex-shrink: 0; line-height: 0; }
+  .hero-avatar { width: 52px; height: 52px; border-radius: 50%; object-fit: cover; flex-shrink: 0; border: 2px solid rgba(255,255,255,.18); }
+  .hero h1 { max-width: 15ch; }
+  .hero .lede { max-width: 52ch; }
+  @media (max-width: 980px) {
+    .hero-content { padding: 150px 24px 32px; }
+    .hero-avatar { width: 44px; height: 44px; }
+  }
+
+  /* v24: team research projects (reuses the essay cards) */
+  .research { background: #fff; padding: 120px 0 110px; border-top: 1px solid var(--line); }
+  .research .section-top p { color: var(--muted); }
+  .research .essays { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .essay .role { font-size: 13px; color: var(--ink); }
+  .essay .nodl { margin-top: auto; font-size: 13px; color: var(--muted); }
+  @media (max-width: 980px) { .research .essays { grid-template-columns: 1fr; } .research { padding: 90px 0 80px; } }  /* v24 design review: research as a ruled list, tighter section joins, one neutral, heading scale */
+  .research { border-top: 0; padding-top: 96px; }
+  .cases { padding-bottom: 100px; }
+  .research .essays { gap: 0; border-top: 1px solid var(--ink); }
+  .research .essay { background: transparent; border: 0; border-radius: 0; padding: 28px 32px 4px 0; }
+  .research .essay + .essay { border-left: 1px solid var(--line); padding-left: 32px; }
+  .research .essay:hover { transform: none; box-shadow: none; }
+  .approach { padding-bottom: 96px; }
+  .creds { padding-top: 72px; border-top: 0; }
+  .creds h2 { font-size: clamp(30px, 3.2vw, 48px); line-height: 1.08; letter-spacing: -0.03em; max-width: 20ch; }
+  .clients, .about { background: var(--cream); }
+  .essay-k { color: #05523b; }
+  .essay .role { font-weight: 600; padding-top: 12px; border-top: 1px solid var(--line); }
+  @media (max-width: 980px) {
+    .research .essay { padding: 24px 0 0; }
+    .research .essay + .essay { border-left: 0; padding-left: 0; border-top: 1px solid var(--line); margin-top: 24px; }
+    .creds { padding-top: 56px; }
+    .research { padding-top: 64px; }
+    .cases { padding-bottom: 64px; }
+    .essay { padding: 22px 20px; gap: 10px; }
+    .research .essay { padding: 24px 0 0; }
+  }
 </style>
 </head>
 <body class="no-js">
@@ -816,6 +857,7 @@
         <ul class="nav-links" id="site-nav">
           <li><a href="#services">Services</a></li>
           <li><a href="#work">Work</a></li>
+          <li><a href="#research">Research</a></li>
           <li><a href="#approach">Approach</a></li>
           <li><a href="#about">About</a></li>
           <li><a href="#contact">Contact</a></li>
@@ -834,17 +876,11 @@
 
   <!-- Hero -->
   <section class="hero" id="top" aria-labelledby="hero-title">
-    <div class="hero-photo" aria-hidden="true">
-      <picture>
-        <source srcset="assets/aditya-hero.webp" type="image/webp">
-        <img src="assets/aditya-hero.jpg" alt="" width="700" height="1300" fetchpriority="high">
-      </picture>
-    </div>
     <div class="hero-inner">
       <div class="hero-content">
-        <p class="hero-eyebrow rise">Business-systems consultant &middot; Zoho One &middot; Power BI &middot; SOPs &middot; AI-assisted workflows</p>
-        <h1 id="hero-title" class="rise d1">Your CRM exists. <span class="soft">Nobody trusts it.</span></h1>
-        <p class="lede rise d2">I&rsquo;m Aditya. For growing teams whose CRM, reports and SOPs haven&rsquo;t kept up, I map how the work actually moves, then fix it with <strong>Zoho One</strong>, <strong>Power BI</strong> and SOPs your people helped write, adding AI only where a task genuinely deserves it.</p>
+        <p class="hero-eyebrow rise"><picture><source srcset="assets/aditya-avatar.webp" type="image/webp"><img class="hero-avatar" src="assets/aditya-avatar.jpg" alt="Aditya Totade" width="52" height="52" fetchpriority="high"></picture><span>Business-systems consultant &middot; Zoho One &middot; Power BI &middot; SOPs &middot; AI-assisted workflows</span></p>
+        <h1 id="hero-title" class="rise d1">Your team has a CRM. <span class="soft">Nobody trusts what&rsquo;s in it.</span></h1>
+        <p class="lede rise d2">I&rsquo;m Aditya. I work with growing teams whose CRM, reports and SOPs haven&rsquo;t kept up. I start by mapping how the work moves today, then fix it with <strong>Zoho One</strong>, <strong>Power BI</strong> and SOPs written with your people. AI comes in only where it saves someone time.</p>
         <div class="hero-cta rise d3">
           <a class="btn btn-light" href="#book">Book a free Workflow Audit call <span class="arrow" aria-hidden="true">&rarr;</span></a>
           <a class="btn btn-ghost" href="#work">See the work</a>
@@ -869,7 +905,7 @@
   <!-- Statement -->
   <section class="statement" aria-label="What I do">
     <div class="wrap">
-      <p class="reveal">I turn messy business workflows into clear systems your team can actually run. <span class="accent">Process first, then Zoho One, Power BI and SOPs, with AI only where a task genuinely deserves it.</span></p>
+      <p class="reveal">I sort out the process first and choose the tools after: <span class="accent">Zoho One, Power BI, written SOPs, and AI where it saves someone time.</span></p>
     </div>
   </section>
 
@@ -889,7 +925,7 @@
             <div class="sheet-head">
               <div>
                 <h2 id="problems-title">Five signs your systems haven&rsquo;t kept up with the business.</h2>
-                <p class="sheet-sub">Sound familiar? Each one maps to a service below. Messy workflow in. One system your team can run, out.</p>
+                <p class="sheet-sub">If a few of these sound familiar, each one points to a service further down.</p>
               </div>
               <a class="sheet-tag" href="#book">Run my audit</a>
             </div>
@@ -898,8 +934,8 @@
               <tbody>
                 <tr><td class="n">01</td><td>Your CRM exists, but nobody trusts it and follow-ups still happen by hand.</td><td><span class="pill">Zoho CRM</span></td></tr>
                 <tr><td class="n">02</td><td>Critical process knowledge lives in one person&rsquo;s head, or in WhatsApp threads.</td><td><span class="pill">Process &amp; SOPs</span></td></tr>
-                <tr><td class="n">03</td><td>You&rsquo;ve heard &ldquo;we should use AI&rdquo;, but no one has mapped which tasks actually deserve it.</td><td><span class="pill">AI automation</span></td></tr>
-                <tr><td class="n">04</td><td>Reporting is a weekly scramble, not something leadership can see live.</td><td><span class="pill">Power BI</span></td></tr>
+                <tr><td class="n">03</td><td>You&rsquo;ve heard &ldquo;we should use AI&rdquo;, but nobody has worked out which tasks it would help.</td><td><span class="pill">AI automation</span></td></tr>
+                <tr><td class="n">04</td><td>Every week someone scrambles to put the report together, and leadership never sees live numbers.</td><td><span class="pill">Power BI</span></td></tr>
                 <tr><td class="n">05</td><td>Every new hire learns the same undocumented process by word of mouth.</td><td><span class="pill">Process &amp; SOPs</span></td></tr>
               </tbody>
             </table>
@@ -921,7 +957,7 @@
   <!-- Stat band -->
   <section class="deals" aria-labelledby="deals-title">
     <div class="wrap">
-      <div class="deals-top"><h2 class="deals-head" id="deals-title">Results from real work</h2><span>DHL figures are internship results as reported, May&ndash;Jul 2025</span></div>
+      <div class="deals-top"><h2 class="deals-head" id="deals-title">A few numbers from past work</h2><span>DHL figures are internship results as reported, May&ndash;Jul 2025</span></div>
       <div class="deals-rule"></div>
       <div class="deals-grid">
         <div class="deal-card reveal"><span class="deal-index">01</span><span class="deal-word">DHL Express India</span><span class="deal-num">+<span class="count" data-to="17">17</span><span class="deal-unit">%</span></span><p class="deal-caption">Employee productivity after the Training &amp; QCC workflow redesign.</p></div>
@@ -947,42 +983,42 @@
   <section class="services" id="services" aria-labelledby="services-title">
     <div class="wrap">
       <div class="section-top">
-        <h2 id="services-title" class="reveal">Six services, each backed by work I&rsquo;ve actually done.</h2>
-        <p class="reveal">These are paid engagements, each scoped in a written proposal. The free Workflow Audit call is not one of them: it&rsquo;s a short conversation that comes first.</p>
+        <h2 id="services-title" class="reveal">Six services, each tied to work I&rsquo;ve already done.</h2>
+        <p class="reveal">These are paid engagements, each scoped in a written proposal. The free Workflow Audit call comes before any of them; it&rsquo;s just a short conversation.</p>
       </div>
       <ol class="svc-list">
         <li class="svc reveal" id="svc-1">
           <span class="svc-idx">01</span>
-          <div><h3>Business Analysis &amp; Process Improvement</h3><p class="benefit">See where work actually gets stuck, then fix it.</p><p class="meta"><b>5&ndash;10</b> business days</p></div>
-          <div class="svc-body"><p>I map how the process runs today, find the bottlenecks and the handoffs that break, rewrite the SOPs with the people who run them, and test the change before it goes live.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>DHL Express India</strong>, internship, May&ndash;Jul 2025: a Training &amp; QCC workflow redesign lifted productivity <b>17%</b>. Shipment-bifurcation SOPs for DHL and Blue Dart raised classification accuracy <b>30%</b> and cut misrouting delays <b>20%</b>; a wider bottleneck review of the DHL&ndash;Blue Dart flow cut overall delivery delays a further <b>20%</b>. <em>Results as reported from the internship.</em></p></div>
+          <div><h3>Business Analysis &amp; Process Improvement</h3><p class="benefit">Find out where the work gets stuck, then fix that.</p><p class="meta"><b>5&ndash;10</b> business days</p></div>
+          <div class="svc-body"><p>I map how the process runs today, find the bottlenecks and the handoffs that break, rewrite the SOPs with the people who run them, and test the change before it goes live.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>DHL Express India</strong>, internship, May&ndash;Jul 2025: a Training &amp; QCC workflow redesign lifted productivity by <b>17%</b>. Shipment-bifurcation SOPs for DHL and Blue Dart raised classification accuracy by <b>30%</b> and cut misrouting delays by <b>20%</b>; a wider bottleneck review of the DHL&ndash;Blue Dart flow cut overall delivery delays by a further <b>20%</b>. <em>Results as reported from the internship.</em></p></div>
         </li>
         <li class="svc reveal" id="svc-2">
           <span class="svc-idx">02</span>
-          <div><h3>AI Integration &amp; Business Automation</h3><p class="benefit">AI where it earns its place, with a person approving anything that matters.</p><p class="meta"><b>7&ndash;10</b> business days</p></div>
-          <div class="svc-body"><p>I work out which tasks are worth automating, connect AI to the systems you already use, and put rules and human checkpoints around it so nothing important runs unchecked.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>ARK Meditech</strong>, client, 2026: integrated AI into the client&rsquo;s Zoho CRM for their automation goals; delivered as agreed, with a written recommendation. <strong>AI Operations Manager prototype</strong> (Google Sheets + Apps Script, built for an Allo Innoware hiring assignment): recurring tasks, pending reports, manager alerts and leadership escalation; passed all 8 offline test scenarios. <em>Prototype, not deployed.</em> <strong>Rank 1</strong>, IIT Hyderabad national AI hackathon (86% accurate classifier).</p></div>
+          <div><h3>AI Integration &amp; Business Automation</h3><p class="benefit">AI on the tasks where it helps, and a person signs off on anything important.</p><p class="meta"><b>7&ndash;10</b> business days</p></div>
+          <div class="svc-body"><p>I work out which tasks are worth automating and connect AI to the systems you already use. Rules and a human check sit around it, so nothing important goes out unreviewed.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>ARK Meditech</strong>, client, 2026: integrated AI into the client&rsquo;s Zoho CRM for their automation goals; delivered as agreed, with a written recommendation. <strong>AI Operations Manager prototype</strong> (Google Sheets + Apps Script, built for an Allo Innoware hiring assignment): recurring tasks, pending reports, manager alerts and leadership escalation; passed all 8 offline test scenarios. <em>Prototype, not deployed.</em> <strong>Rank 1</strong>, IIT Hyderabad national AI hackathon (a classifier with 86% accuracy).</p></div>
         </li>
         <li class="svc reveal" id="svc-3">
           <span class="svc-idx">03</span>
-          <div><h3>Zoho CRM &amp; Zoho One Implementation</h3><p class="benefit">A CRM your team trusts, connected to your accounts and stock.</p><p class="meta">Phased &middot; scoped in the proposal</p></div>
-          <div class="svc-body"><p>Requirements first, then pipeline, fields, automation rules and clean data. Where it helps, I connect CRM to Zoho Books, Inventory, Analytics and Creator, and bring your history across from Tally.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>ARK Meditech</strong>, client, 2026: configured Zoho CRM end to end as sole consultant (paid in full, written recommendation), then led the wider Zoho One rollout. Migrated about <b>980</b> customer and vendor records and their opening balances from Tally to Zoho Books, reconciled to the trial balance; built Zoho Analytics dashboards and a Zoho Creator delivery-tracking app, piloted on test deliveries. <em>Stock master and GPS tracking link still in progress.</em></p></div>
+          <div><h3>Zoho CRM &amp; Zoho One Implementation</h3><p class="benefit">A CRM your team keeps up to date, linked to your accounts and stock.</p><p class="meta">Phased &middot; scoped in the proposal</p></div>
+          <div class="svc-body"><p>Requirements first, then pipeline, fields, automation rules and clean data. Where it helps, I connect the CRM to Zoho Books, Inventory, Analytics and Creator, and bring your history across from Tally.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>ARK Meditech</strong>, client, 2026: configured Zoho CRM end to end as sole consultant (paid in full, written recommendation), then led the wider Zoho One rollout. Migrated about <b>980</b> customer and vendor records and their opening balances from Tally to Zoho Books, reconciled to the trial balance; built Zoho Analytics dashboards and a Zoho Creator delivery-tracking app, piloted on test deliveries. <em>The stock master and the GPS tracking link are still in progress.</em></p></div>
         </li>
         <li class="svc reveal" id="svc-4">
           <span class="svc-idx">04</span>
-          <div><h3>Data Analytics &amp; Power BI</h3><p class="benefit">Numbers leadership can open, instead of chase.</p><p class="meta"><b>5&ndash;7</b> business days</p></div>
-          <div class="svc-body"><p>Dashboards built around the decisions they support, with validated data and a proper handover so the numbers hold up in the meeting. Power BI, Excel, SQL or Zoho Analytics.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>DHL Express India</strong>: replaced manual reporting with live Power BI dashboards, validated through user-acceptance testing before rollout. <strong>ARK Meditech</strong>: executive, vendor-analysis and migration-control dashboards in Zoho Analytics.</p></div>
+          <div><h3>Data Analytics &amp; Power BI</h3><p class="benefit">Numbers leadership can look up without chasing anyone.</p><p class="meta"><b>5&ndash;7</b> business days</p></div>
+          <div class="svc-body"><p>I build each dashboard around a decision someone has to make, check the data behind it, and hand it over properly so people can rely on the numbers. Power BI, Excel, SQL or Zoho Analytics.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>DHL Express India</strong>: replaced manual reporting with live Power BI dashboards, validated through user-acceptance testing before rollout. <strong>ARK Meditech</strong>: executive, vendor-analysis and migration-control dashboards in Zoho Analytics.</p></div>
         </li>
         <li class="svc reveal" id="svc-5">
           <span class="svc-idx">05</span>
-          <div><h3>Market Research &amp; Business Strategy</h3><p class="benefit">Decisions based on evidence, not instinct.</p><p class="meta">Scoped in the proposal</p></div>
-          <div class="svc-body"><p>Consumer and market research, positioning, go-to-market plans and the unit economics behind them, written up as a brief leadership can act on.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>The Gl&uuml;ck Bistro</strong>, client, 2026: growth and brand strategy, an acquisition and retention system, unit economics (CAC, LTV, contribution margin) and a weekly KPI system; recommendation letter drafted, with the founders for signature. <em>Framework figures are modelled projections.</em> <strong>Gatorade go-to-market study</strong>: 159 consumer and retailer responses, <em>projected</em> +25% first-time trials. <strong>China+1 framework</strong>: six pillars comparing India, Vietnam and Mexico. <em>Both academic or self-directed research, not client work.</em></p></div>
+          <div><h3>Market Research &amp; Business Strategy</h3><p class="benefit">Research to test a decision before you commit to it.</p><p class="meta">Scoped in the proposal</p></div>
+          <div class="svc-body"><p>I deliver consumer and retailer research, sector and competitor analysis, positioning, go-to-market plans and the unit economics behind them, written up as a brief leadership can act on.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>The Gl&uuml;ck Bistro</strong>, client, 2026: growth and brand strategy, an acquisition and retention system, unit economics (CAC, LTV, contribution margin) and a weekly KPI system; recommendation letter drafted, with the founders for signature. <em>Framework figures are modelled projections.</em> <strong>Gatorade go-to-market study</strong>: consumer and retailer interviews (159 reported in the team deck), <em>projected</em> +25% first-time trials. <strong>China+1 framework</strong>: six pillars comparing India, Vietnam and Mexico. <strong>Luxury fashion and FMCG sector analyses</strong>, team projects: <a href="#research">one-page briefs</a>. <em>These are academic or self-directed research, not client work.</em></p></div>
         </li>
         <li class="svc reveal" id="svc-6">
           <span class="svc-idx">06</span>
-          <div><h3>Political Research, Public Policy &amp; Geopolitical Analysis</h3><p class="benefit">Complex political developments, turned into clear, sourced analysis.</p><p class="meta">Scoped in the proposal</p></div>
-          <div class="svc-body"><p>I provide research-backed political analysis, public policy insights, and geopolitical research covering Indian politics, Maharashtra governance, Mumbai civic affairs, and international relations. My services include political articles, policy briefs, election research, governance reports, and editorial writing. I combine analytical thinking, credible sources, and strategic insights to deliver clear, original, and impactful content.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>Three political writing samples</strong>, self-directed, October 2026: the BMC&rsquo;s accountability gap, Maharashtra&rsquo;s drought response during its council polls, and the cost of India&rsquo;s strategic autonomy, each with a source list. <a href="#writing">Read them</a>. Governance-first and non-partisan.</p></div>
+          <div><h3>Political Research, Public Policy &amp; Geopolitical Analysis</h3><p class="benefit">Clear, sourced writing on politics and public policy.</p><p class="meta">Scoped in the proposal</p></div>
+          <div class="svc-body"><p>I provide research-backed political analysis, public policy insights, and geopolitical research covering Indian politics, Maharashtra governance, Mumbai civic affairs, and international relations. My services include political articles, policy briefs, election research, governance reports, and editorial writing. Every piece lists its sources, and the analysis stays non-partisan.</p><p class="svc-proof"><span class="ptag">Proof</span><strong>Four political writing samples</strong>, self-directed, October 2026: the BMC&rsquo;s accountability gap, Maharashtra&rsquo;s drought response during its council polls, the cost of India&rsquo;s strategic autonomy, and Maharashtra&rsquo;s drought, exam-leak and policing disputes seen from every side, each with a source list, <a href="#writing">linked further down the page</a>. All four are governance-first and non-partisan.</p></div>
         </li>
       </ol>
-      <div class="inline-cta reveal"><p>Not sure which of these fits? That&rsquo;s what the call is for.</p><a class="btn" href="#book">Book a free Workflow Audit call <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
+      <div class="inline-cta reveal"><p>Not sure which of these fits? We can work it out on the call.</p><a class="btn" href="#book">Book a free Workflow Audit call <span class="arrow" aria-hidden="true">&rarr;</span></a></div>
     </div>
   </section>
 
@@ -990,7 +1026,7 @@
   <section class="clients" aria-labelledby="clients-title">
     <div class="wrap">
       <div class="section-top">
-        <h2 id="clients-title" class="reveal">Two clients, in their words and in the work.</h2>
+        <h2 id="clients-title" class="reveal">Two client engagements, and what came out of them.</h2>
         <p class="reveal">Independent engagements in 2026: one in healthcare distribution, one in hospitality.</p>
       </div>
 
@@ -1040,7 +1076,7 @@
     <div class="wrap">
       <div class="impact-head">
         <div>
-          <h2 id="work-title">Client work, an enterprise internship and a design, each labelled for what it is.</h2>
+          <h2 id="work-title">Two client projects, a DHL internship and a design that hasn&rsquo;t been deployed.</h2>
           <p>Hover or tap a card, then read the full story below.</p>
         </div>
         <a class="btn btn-ghost" href="#book">Book a call</a>
@@ -1087,8 +1123,8 @@
         </div>
         <dl>
           <div><dt>The assumption</dt><dd>The team believed delivery delays were a routing-speed problem.</dd></div>
-          <div><dt>What I found</dt><dd>The real cause was upstream. DHL and Blue Dart sorted shipments by different, inconsistent rules at the handoff.</dd></div>
-          <div class="full"><dt>What I did</dt><dd>I wrote new SOPs for both carriers and redesigned the Training &amp; QC workflow. I replaced manual reports with live Power BI dashboards, and I ran UAT (user acceptance testing) with the real staff before rollout.</dd></div>
+          <div><dt>What I found</dt><dd>The cause sat further upstream. At the handoff, DHL and Blue Dart were sorting shipments by different, inconsistent rules.</dd></div>
+          <div class="full"><dt>What I did</dt><dd>I wrote new SOPs for both carriers and redesigned the Training &amp; QC workflow. I replaced manual reports with live Power BI dashboards, and I ran UAT (user acceptance testing) with the staff who would use them before rollout.</dd></div>
           <div class="full"><dt>Internship results</dt><dd>
             <div class="figures">
               <div><span class="fig">+17%</span><span class="lbl">employee productivity</span></div>
@@ -1127,14 +1163,14 @@
         <dl>
           <div><dt>The problem</dt><dd>Foremen send unstructured daily updates by email, WhatsApp and text.</dd></div>
           <div><dt>The design</dt><dd><ul>
-            <li>An LLM only interprets the language.</li>
+            <li>A language model reads the messages and pulls out what was said. That is its only job.</li>
             <li>Fixed rules handle matching, duplicates, arithmetic and required fields.</li>
             <li>A person approves anything billable, such as potential change orders.</li>
           </ul></dd></div>
-          <div class="full"><dt>The principle</dt><dd>AI interprets. Rules validate. Humans approve.</dd></div>
+          <div class="full"><dt>The principle</dt><dd>Each part does only what it is reliable at, and a person keeps the final say.</dd></div>
         </dl>
         <div class="case-figs">
-          <figure><a href="assets/field-design.svg" target="_blank" rel="noopener" aria-label="Open full size: Field-services daily report design: AI interprets, rules validate, humans approve (new tab)"><img src="assets/field-design.svg" alt="Field-services daily report design: AI interprets, rules validate, humans approve" loading="lazy" decoding="async"></a><figcaption><b>The design:</b> proposed, not deployed.</figcaption></figure>
+          <figure><a href="assets/field-design.svg" target="_blank" rel="noopener" aria-label="Open full size: Field-services daily report design: AI interprets, rules validate, humans approve (new tab)"><img src="assets/field-design.svg" alt="Field-services daily report design: AI interprets, rules validate, humans approve" loading="lazy" decoding="async"></a><figcaption>Proposed design. It has not been deployed.</figcaption></figure>
         </div>
       </article>
 
@@ -1144,9 +1180,9 @@
           <p class="dek">Earlier work, a self-initiated project, and research I did on my own or for my degree.</p>
         </div>
         <ul class="also-list">
-          <li><span class="lab">Prime Digital Agency &middot; Jun 2022 &ndash; Jun 2023</span><span class="what">Task management &amp; digital content</span><p>I guided the team&rsquo;s adoption of AI tools.</p></li>
+          <li><span class="lab">Prime Digital Agency &middot; Jun 2022 &ndash; Jun 2023</span><span class="what">Task management &amp; digital content</span><p>I helped the team start using AI tools.</p></li>
           <li><span class="lab">Project &middot; not paid client work</span><span class="what">Nitro Knight</span><p>A 15-slide, 12-chapter commercial narrative and brand system.</p></li>
-          <li><span class="lab">Self-directed / academic research &middot; not client-commissioned</span><span class="what">Strategy &amp; analytics studies</span><p>A six-pillar China+1 framework comparing India, Vietnam and Mexico. A study of India&rsquo;s logistics costs. A Gatorade go-to-market study with 159 respondents and a <em>projected</em> +25% trial lift.</p></li>
+          <li><span class="lab">Self-directed / academic research &middot; not client-commissioned</span><span class="what">Strategy &amp; analytics studies</span><p>A six-pillar China+1 framework comparing India, Vietnam and Mexico. A study of India&rsquo;s logistics costs.</p></li>
           <li><span class="lab">Self-directed / academic research &middot; not client-commissioned</span><span class="what">Explainable-AI classifier</span><p>A classifier with Grad-CAM explanations, which show what the model based each decision on.</p></li>
         </ul>
       </div>
@@ -1154,20 +1190,37 @@
     </div>
   </section>
 
+  <!-- Team research projects -->
+  <section class="research" id="research" aria-labelledby="research-title">
+    <div class="wrap">
+      <div class="section-top">
+        <h2 id="research-title" class="reveal">Team research projects from my PGDM.</h2>
+        <p class="reveal">Three group projects from the Business Design programme at WeSchool, Mumbai. They are academic work, not client engagements, and each card gives the team size and my role.</p>
+      </div>
+      <ol class="essays">
+        <li class="essay reveal"><span class="essay-k">FMCG &middot; 2025</span><h3>Heritage vs challenger: Dabur and Patanjali under trade shocks</h3><p>We compared the two companies&rsquo; business models, FY2025 results, stakeholders and international exposure, then looked at each before and after the 2025 US tariff changes.</p><p class="role">Team of eight; I was one of the authors.</p><a href="assets/research/Aditya_Totade_FMCG_Dabur_Patanjali_Brief.pdf" target="_blank" rel="noopener">Read the one-page brief (PDF)</a></li>
+        <li class="essay reveal"><span class="essay-k">Luxury fashion &middot; 2024&ndash;25</span><h3>How luxury fashion houses compete</h3><p>We benchmarked Gucci, Dior, Prada, Louis Vuitton, Herm&egrave;s and Chanel on six parameters, ran Porter&rsquo;s five forces and a buyer segmentation, and interviewed staff in luxury stores.</p><p class="role">Team of four; I was one of the authors.</p><a href="assets/research/Aditya_Totade_Luxury_Fashion_Brief.pdf" target="_blank" rel="noopener">Read the one-page brief (PDF)</a></li>
+        <li class="essay reveal"><span class="essay-k">Sports drinks &middot; 2025</span><h3>Why Gatorade sits on the shelf: buying behaviour in Mumbai</h3><p>We interviewed consumers and retailers across Mumbai and Navi Mumbai (the team deck reports 109 consumers and 50 retailers). Many in both groups mixed up sports drinks and energy drinks, and 15 of the 50 shops offered Red Bull or Sting instead. We proposed a clearer front label, a tangy-sweet flavour, branded coolers and a QR loyalty prototype.</p><p class="role">Team of six; I was the team&rsquo;s analyst.</p><p class="nodl">Summary only. This was a WeSchool Global Citizen Leadership project, so the materials stay with the institute.</p></li>
+      </ol>
+      <p class="essay-note reveal">The briefs are my own one-page summaries. The original decks used third-party photographs and some charts I could not trace to a source, so they are not published here.</p>
+    </div>
+  </section>
+
   <!-- Political writing -->
   <section class="writing" id="writing" aria-labelledby="writing-title">
     <div class="wrap">
       <div class="section-top">
-        <h2 id="writing-title" class="reveal">Political writing: governance first, measured by outcomes.</h2>
-        <p class="reveal">Three self-directed opinion pieces on Mumbai&rsquo;s civic body, Maharashtra&rsquo;s drought response and India&rsquo;s foreign policy, reporting as of 11 October 2026. They are non-partisan: the criticism is aimed at processes, not parties.</p>
+        <h2 id="writing-title" class="reveal">Political writing on how well government delivers.</h2>
+        <p class="reveal">Four self-directed opinion pieces: one on Mumbai&rsquo;s civic body, two on Maharashtra&rsquo;s governance (the drought, an exam leak and law and order) and one on India&rsquo;s foreign policy, with reporting as of 11 and 17 October 2026. They are non-partisan; any criticism is of how processes work, whoever runs them.</p>
       </div>
       <ol class="essays">
         <li class="essay reveal"><span class="essay-k">Mumbai / BMC</span><h3>Mumbai Does Not Need More Civic Spectacle. It Needs a BMC That Can Be Measured.</h3><p>Three episodes in three weeks show a corporation that announces, reverses and fines. What is missing is a way for anyone to check how it is doing.</p><a href="assets/writing/Aditya_Totade_BMC_Measured.pdf" target="_blank" rel="noopener">Read the piece (PDF)</a></li>
         <li class="essay reveal"><span class="essay-k">Maharashtra</span><h3>Maharashtra&rsquo;s Biggest Political Question Is Not Who Wins the Next Contest. It Is Whether the State Can Deliver.</h3><p>Five council seats are absorbing both alliances. Meanwhile, 265 talukas are in drought.</p><a href="assets/writing/Aditya_Totade_Maharashtra_Delivery.pdf" target="_blank" rel="noopener">Read the piece (PDF)</a></li>
         <li class="essay reveal"><span class="essay-k">India and the world</span><h3>Strategic Autonomy Is Becoming More Expensive for India. That Is Exactly Why It Matters.</h3><p>In one week, a trade-talks &ldquo;plateau&rdquo;, a peace proposal and a rupee defence turned a foreign-policy slogan into a bill.</p><a href="assets/writing/Aditya_Totade_Strategic_Autonomy.pdf" target="_blank" rel="noopener">Read the piece (PDF)</a></li>
+        <li class="essay reveal"><span class="essay-k">Maharashtra</span><h3>Drought, an Exam Leak and Protest Policing: Maharashtra&rsquo;s Three Tests Come Down to Trust</h3><p>What the government, the opposition, farmers, students, officials and the courts each said and did in October, and which missing figures would settle the disputes.</p><a href="assets/writing/Aditya_Totade_Maharashtra_Three_Tests.pdf" target="_blank" rel="noopener">Read the piece (PDF)</a></li>
       </ol>
       <p class="essay-note reveal">Self-directed writing samples, not commissioned. Drafted with AI assistance; the choice of topics, the opinions and the final edits are mine. Every fact is listed with its source.</p>
-      <div class="essay-links reveal"><a href="assets/writing/Aditya_Totade_Political_Writing_Sources.pdf" target="_blank" rel="noopener">Sources for every fact (PDF)</a><a href="assets/writing/Aditya_Totade_Political_Writing_Samples.pdf" download>All three pieces in one PDF</a></div>
+      <div class="essay-links reveal"><a href="assets/writing/Aditya_Totade_Political_Writing_Sources.pdf" target="_blank" rel="noopener">Sources for every fact (PDF)</a><a href="assets/writing/Aditya_Totade_Political_Writing_Samples.pdf" download>All four pieces in one PDF</a></div>
     </div>
   </section>
 
@@ -1175,21 +1228,21 @@
   <section class="approach" id="approach" aria-labelledby="approach-title">
     <div class="wrap">
       <div class="section-top">
-        <h2 id="approach-title" class="reveal">How an engagement runs: diagnose first, then build.</h2>
-        <p class="reveal">Most system problems are really process problems. I start by understanding how the work actually happens, and I only call something &ldquo;done&rdquo; once the people who use it have tested it.</p>
+        <h2 id="approach-title" class="reveal">How a project with me runs, step by step.</h2>
+        <p class="reveal">Most system problems I see turn out to be process problems. So I start with how the work happens day to day, and nothing counts as done until the people who use it have tested it.</p>
       </div>
       <ol class="steps">
-        <li class="reveal"><h3>A free Workflow Audit call <span class="free">Free</span></h3><p>We talk for 15&ndash;20 minutes. There&rsquo;s no pitch; I just want to understand the real process, including the parts that never made it into a document.</p></li>
+        <li class="reveal"><h3>A free Workflow Audit call <span class="free">Free</span></h3><p>We talk for 15&ndash;20 minutes about how the process runs, including the parts nobody wrote down. I won&rsquo;t try to sell you anything on the call.</p></li>
         <li class="reveal"><h3>A written proposal</h3><p>If it&rsquo;s a fit, I send a scoped proposal: the problem, the current state and the desired state, then the deliverables, timeline and price. You know exactly what you&rsquo;re getting before anything starts.</p></li>
-        <li class="reveal"><h3>Fixed-timeline delivery</h3><p>I work to the agreed timeline. User acceptance testing (UAT) and validation with the real users happen before anything is called &ldquo;done&rdquo;.</p></li>
-        <li class="reveal"><h3>Handover you can own</h3><p>You get documentation and a walkthrough, so the system belongs to you. I tell you plainly what was done, what was verified and what was skipped.</p></li>
+        <li class="reveal"><h3>Fixed-timeline delivery</h3><p>I work to the agreed timeline, and the people who will use the system test it (user acceptance testing, or UAT) before we sign it off.</p></li>
+        <li class="reveal"><h3>Handover you can own</h3><p>You get documentation and a walkthrough, so your team can run it without me. I&rsquo;ll also tell you what I finished, what I tested and what I left out.</p></li>
       </ol>
       <figure class="principle reveal">
         <p><span>AI interprets.</span> <span>Rules validate.</span> <span>Humans approve.</span></p>
         <figcaption>&mdash; The principle behind every workflow I design</figcaption>
       </figure>
       <ul class="principles reveal" aria-label="Principles">
-        <li>Diagnose before building</li><li>Validate with real users</li><li>No black boxes</li><li>AI interprets, rules validate, humans approve</li><li>Say plainly what was done, verified and skipped</li>
+        <li>Diagnose before building</li><li>Validate with real users</li><li>No black boxes</li><li>A person approves what matters</li><li>Be clear about what&rsquo;s finished and what isn&rsquo;t</li>
       </ul>
     </div>
   </section>
@@ -1200,17 +1253,17 @@
       <div class="creds-top">
         <h2 id="creds-title" class="reveal">Skills, certifications &amp; training</h2>
         <div class="reveal">
-          <p>Formal training in AI engineering, process quality, agile delivery, supply chains and sustainability. It shows up in the work as SOPs people test, UAT before rollout, and dashboards that hold up in the meeting.</p>
+          <p>Formal training in AI engineering, process quality, agile delivery, supply chains and sustainability. In practice, it&rsquo;s why I test SOPs with the people who use them and run UAT before anything goes live.</p>
           <a class="btn btn-ghost" href="assets/Aditya_Totade_Resume.pdf" download>Download the full r&eacute;sum&eacute; (PDF)</a>
         </div>
       </div>
-      <div class="badges"><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">AI</text></svg><div class="badge-name">AI Engineering Training (AIET)</div><div class="badge-sub">IIT Hyderabad &middot; Dec 2022 &ndash; Aug 2023</div></div><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">6 SIGMA</text></svg><div class="badge-name">Six Sigma Yellow Belt</div><div class="badge-sub">Process quality</div></div><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">SCRUM</text></svg><div class="badge-name">Scrum Foundation</div><div class="badge-sub">Certified</div></div><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">AGILE</text></svg><div class="badge-name">Agile</div><div class="badge-sub">Delivery methods</div></div><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">ESG</text></svg><div class="badge-name">Sustainability &amp; ESG</div><div class="badge-sub">KPMG India</div></div><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">SCM</text></svg><div class="badge-name">Supply Chain Management</div><div class="badge-sub">Certification</div></div><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">EXIM</text></svg><div class="badge-name">EXIMpreneurs</div><div class="badge-sub">Udyami Maharashtra, 2026</div></div></div>
+      <div class="badges"><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">AI</text></svg><div class="badge-name">AI &amp; Emerging Technologies (Professional Certification)</div><div class="badge-sub">IIT Hyderabad &middot; Feb &ndash; Jul 2024</div></div><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">SCRUM</text></svg><div class="badge-name">Scrum Foundation</div><div class="badge-sub">Certified</div></div><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">AGILE</text></svg><div class="badge-name">Agile</div><div class="badge-sub">Delivery methods</div></div><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">ESG</text></svg><div class="badge-name">Sustainability &amp; ESG</div><div class="badge-sub">KPMG India</div></div><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">SCM</text></svg><div class="badge-name">Supply Chain Management</div><div class="badge-sub">Certification</div></div><div class="badge reveal"><svg viewBox="0 0 72 72" aria-hidden="true"><circle cx="36" cy="36" r="34" stroke-width="1.2"/><circle cx="36" cy="36" r="28" stroke-width=".6" stroke-dasharray="2 3"/><text x="36" y="41" text-anchor="middle">EXIM</text></svg><div class="badge-name">EXIMpreneurs</div><div class="badge-sub">Udyami Maharashtra, 2026</div></div></div>
       <div class="skills" id="skills">
         <div class="skills-col reveal">
           <h3>Consulting skills</h3>
           <div class="skill-group"><span class="sg-k">Business systems &amp; process</span><ul class="chips"><li>Business analysis</li><li>Requirements analysis</li><li>Process mapping</li><li>SOP development</li><li>Workflow design</li><li>UAT</li><li>Root-cause analysis</li></ul></div>
           <div class="skill-group"><span class="sg-k">Strategy &amp; consulting</span><ul class="chips"><li>Business strategy</li><li>Growth strategy</li><li>Customer journey mapping</li><li>Commercial &amp; unit-economics modelling</li><li>KPI system design</li><li>Market entry frameworks</li><li>Competitive intelligence</li><li>Go-to-market strategy</li><li>Market research</li><li>Cost-reduction strategy</li></ul></div>
-          <div class="skill-group"><span class="sg-k">Data &amp; platforms</span><ul class="chips"><li>Zoho One</li><li>Deluge</li><li>Power BI</li><li>Advanced Excel</li><li>SQL</li><li>Python</li><li>KPI tracking</li><li>Agile Scrum</li><li>Six Sigma</li><li>Lean</li></ul></div>
+          <div class="skill-group"><span class="sg-k">Data &amp; platforms</span><ul class="chips"><li>Zoho One</li><li>Deluge</li><li>Power BI</li><li>Advanced Excel</li><li>SQL</li><li>Python</li><li>KPI tracking</li><li>Agile Scrum</li><li>Lean</li></ul></div>
         </div>
         <div class="skills-col reveal">
           <h3>AI tools I work with every day</h3>
@@ -1220,7 +1273,7 @@
             <li><span class="t-name">Claude Design</span><span class="t-use">Visual design drafts and layouts, for example brand and banner concepts.</span></li>
             <li><span class="t-name">Gemini &amp; Perplexity</span><span class="t-use">Second opinions and source-checked research.</span></li>
           </ul>
-          <p class="tools-note">AI does the drafting and the checking. I own the decisions, and a person approves anything that matters.</p>
+          <p class="tools-note">AI helps me draft and check. The decisions are mine, and anything important gets a person&rsquo;s sign-off.</p>
         </div>
       </div>
     </div>
@@ -1239,23 +1292,23 @@
         </figure>
       </div>
       <div>
-        <h2 id="about-title" class="reveal">Engineer by training, <span class="soft">business designer by degree.</span></h2>
+        <h2 id="about-title" class="reveal">I trained as an engineer, <span class="soft">then studied business design.</span></h2>
         <div class="about-text reveal">
           <p>I&rsquo;m Aditya. I studied IT, trained in AI at IIT Hyderabad, and then did a PGDM in Business Design to formalise the strategy side.</p>
-          <p>I&rsquo;ve redesigned live operations workflows inside a real enterprise, DHL Express. I&rsquo;ve also led a Zoho One implementation for a healthcare distributor on my own, from Tally migration to a custom delivery-tracking app.</p>
-          <p>I like taking something ambiguous and turning it into a system someone else can actually run without me.</p>
+          <p>During my internship at DHL Express, I redesigned operations workflows that were in daily use. I&rsquo;ve also led a Zoho One implementation for a healthcare distributor on my own, from Tally migration to a custom delivery-tracking app.</p>
+          <p>What I enjoy most is taking a vague, messy setup and leaving behind something a team can run without me.</p>
         </div>
         <div class="record reveal">
           <div class="full">
             <h3>Education &amp; training</h3>
             <ul>
               <li><span>PGDM, Business Design &mdash; Welingkar Institute (WeSchool), Mumbai</span><span class="yr">2024&ndash;2026</span></li>
-              <li><span>AI Engineering Training (AIET) &mdash; IIT Hyderabad</span><span class="yr">Dec 2022 &ndash; Aug 2023</span></li>
+              <li><span>Professional Certification in AI &amp; Emerging Technologies &mdash; IIT Hyderabad</span><span class="yr">Feb &ndash; Jul 2024</span></li>
               <li><span>B.E., Information Technology &mdash; Atharva College of Engineering, Mumbai University</span><span class="yr">2018&ndash;2022</span></li>
               <li class="highlight"><span>Rank 1, IIT Hyderabad national AI hackathon: a real-time disaster-detection classifier, 86% accuracy</span><span class="yr">2024</span></li>
             </ul>
           </div>
-          <div class="full"><h3>Tools &amp; methods</h3><p class="inline">Zoho One (CRM, Books, Inventory, Creator, Analytics, Projects) &middot; Deluge &middot; Power BI &middot; Advanced Excel &middot; SQL (analytical querying) &middot; Python &middot; PyTorch &middot; Claude, Claude Code &amp; Claude Design, plus Gemini &amp; Perplexity, for AI-assisted research, building and workflow design. Methods: Agile/Scrum, Six Sigma, Lean, UAT, SOP development.</p></div>
+          <div class="full"><h3>Tools &amp; methods</h3><p class="inline">Zoho One (CRM, Books, Inventory, Creator, Analytics, Projects) &middot; Deluge &middot; Power BI &middot; Advanced Excel &middot; SQL (analytical querying) &middot; Python &middot; PyTorch &middot; Claude, Claude Code &amp; Claude Design, plus Gemini &amp; Perplexity, for AI-assisted research, building and workflow design. Methods: Agile/Scrum, Lean, UAT, SOP development.</p></div>
           <div><h3>Languages</h3><p class="inline">English &middot; Hindi (fluent) &middot; Marathi (native) &middot; Spanish (working)</p></div>
           <div><h3>R&eacute;sum&eacute;</h3><p class="inline"><a href="assets/Aditya_Totade_Resume.pdf" download>Download the full r&eacute;sum&eacute; (PDF)</a></p></div>
         </div>
@@ -1268,10 +1321,10 @@
     <div class="wrap contact-grid">
       <div id="book">
         <h2 id="contact-title" class="reveal">Book a free Workflow Audit call, or just write.</h2>
-        <p class="contact-intro">Tell me the one process that&rsquo;s costing you the most time: the CRM nobody trusts, the report that eats every Monday, the process only one person knows. We&rsquo;ll start there.</p>
+        <p class="contact-intro">Tell me which process costs you the most time. Maybe it&rsquo;s a CRM nobody updates, a report that eats every Monday, or something only one person knows how to do. We&rsquo;ll start there.</p>
         <div class="host">
           <picture><source srcset="assets/aditya-avatar.webp" type="image/webp"><img src="assets/aditya-avatar.jpg" alt="" width="400" height="400" loading="lazy" decoding="async"></picture>
-          <div><strong>You&rsquo;ll be talking to me.</strong><span>Free &middot; 15&ndash;20 min &middot; No pitch &middot; Google Meet</span></div>
+          <div><strong>You&rsquo;ll be talking to me.</strong><span>Free &middot; 15&ndash;20 min &middot; Google Meet</span></div>
         </div>
         <div class="steps-bar" aria-hidden="true"><span class="on" id="bar1"></span><span id="bar2"></span><span id="bar3"></span></div>
         <p class="step-label" id="step-label">Step 1 of 2 &middot; Your details</p>
@@ -1287,14 +1340,14 @@
           </div>
           <div class="field">
             <label for="bk-service">What do you need help with? <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></label>
-            <div class="select-wrap"><select class="input" id="bk-service" name="service" required aria-describedby="bk-service-error"><option value="">Choose a service</option><option>Business Analysis &amp; Process Improvement</option><option>AI Integration &amp; Business Automation</option><option>Zoho CRM &amp; Zoho One Implementation</option><option>Data Analytics &amp; Power BI</option><option>Market Research &amp; Business Strategy</option><option>Political Research, Public Policy &amp; Geopolitical Analysis</option><option>Not sure yet - help me decide</option></select></div>
+            <div class="select-wrap"><select class="input" id="bk-service" name="service" required aria-describedby="bk-service-error"><option value="">Choose a service</option><option>Business Analysis &amp; Process Improvement</option><option>AI Integration &amp; Business Automation</option><option>Zoho CRM &amp; Zoho One Implementation</option><option>Data Analytics &amp; Power BI</option><option>Market Research &amp; Business Strategy</option><option>Political Research, Public Policy &amp; Geopolitical Analysis</option><option>Not sure yet, help me decide</option></select></div>
             <p class="error" id="bk-service-error"></p>
           </div>
           <div class="field"><label for="bk-notes">The one process costing you the most time <span class="opt">optional</span></label><textarea class="input" id="bk-notes" name="notes" rows="3" maxlength="1200"></textarea></div>
           <div class="hp" aria-hidden="true"><label for="bk-website">Leave this empty</label><input type="text" id="bk-website" name="website" tabindex="-1" autocomplete="off"></div>
           <div class="actions">
             <button class="btn" type="submit" id="book-next">Choose a date &amp; time <span class="arrow" aria-hidden="true">&rarr;</span></button>
-            <span class="small">Next: pick a free slot. Times show in your own time zone.</span>
+            <span class="small">Next: pick a free slot. Times are shown in your own time zone.</span>
           </div>
           <noscript><p class="small" style="margin-top:12px">JavaScript is off. Book directly at <a href="https://calendly.com/totadevaishali/30min">calendly.com/totadevaishali/30min</a> or email aditya.totade@gmail.com.</p></noscript>
         </form>
@@ -1337,7 +1390,7 @@
             <p class="small">When you send it, your email app opens with your feedback already filled in, and nothing is stored on this site. If no email app opens, use &ldquo;Copy feedback&rdquo; and paste it wherever suits you.</p>
           </div>
           <div>
-            <!-- TODO: connect to Zoho Forms for real submissions instead of building a mailto -->
+            
             <form class="form" id="feedback-form" novalidate>
               <fieldset class="field" id="rating-field" aria-describedby="rating-error">
                 <legend>Overall, how was this page? <span class="req" aria-hidden="true">*</span><span class="sr-only">(required)</span></legend>
@@ -1377,7 +1430,7 @@
             </form>
 
             <div class="thanks" id="feedback-thanks" hidden>
-              <h3 tabindex="-1" id="thanks-title">Thank you, noted <em class="dbl is-in">with care.</em></h3>
+              <h3 tabindex="-1" id="thanks-title">Thanks, got it.</h3>
               <p>Your email app should have opened with the feedback ready to send. If it didn&rsquo;t, copy it below and send it to aditya.totade@gmail.com.</p>
               <div class="actions">
                 <button class="btn ghost" type="button" id="copy-feedback">Copy feedback</button>
@@ -1409,7 +1462,7 @@
   <div class="wrap footer-inner">
     <div><div class="footer-brand">Aditya Totade</div><p>Business-systems consultant. Mumbai, India &middot; open to remote.</p></div>
     <div><h3>Services</h3><ul><li><a href="#svc-1">Business Analysis &amp; Process Improvement</a></li><li><a href="#svc-2">AI Integration &amp; Business Automation</a></li><li><a href="#svc-3">Zoho CRM &amp; Zoho One Implementation</a></li><li><a href="#svc-4">Data Analytics &amp; Power BI</a></li><li><a href="#svc-5">Market Research &amp; Business Strategy</a></li><li><a href="#svc-6">Political Research, Public Policy &amp; Geopolitical Analysis</a></li></ul></div>
-    <div><h3>Work</h3><ul><li><a href="#case-ark">ARK Meditech</a></li><li><a href="#case-dhl">DHL Express India</a></li><li><a href="#gluck">The Gl&uuml;ck Bistro</a></li><li><a href="#writing">Political writing</a></li><li><a href="#case-field">Field-services design</a></li></ul></div>
+    <div><h3>Work</h3><ul><li><a href="#case-ark">ARK Meditech</a></li><li><a href="#case-dhl">DHL Express India</a></li><li><a href="#gluck">The Gl&uuml;ck Bistro</a></li><li><a href="#research">Team research projects</a></li><li><a href="#writing">Political writing</a></li><li><a href="#case-field">Field-services design</a></li></ul></div>
     <div><h3>About</h3><ul><li><a href="#approach">Approach</a></li><li><a href="#about">About</a></li><li><a href="assets/Aditya_Totade_Resume.pdf" download>R&eacute;sum&eacute; (PDF)</a></li><li><a href="#feedback">Feedback</a></li></ul></div>
     <div><h3>Contact</h3><ul><li><a href="#book">Book a call</a></li><li><a href="mailto:aditya.totade@gmail.com">Email</a></li><li><a href="tel:+919969384138">Phone</a></li><li><a href="https://www.linkedin.com/in/aditya-totade-a5775a1b7/" target="_blank" rel="noopener">LinkedIn<span class="sr-only"> (opens in a new tab)</span></a></li></ul></div>
   </div>
