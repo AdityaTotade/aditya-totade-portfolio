@@ -1,32 +1,48 @@
-# Aditya Totade — Portfolio Site
+# Aditya Totade: portfolio site
 
-A static, dependency-free portfolio (HTML/CSS/vanilla JS only — no framework, no backend, no build step).
+Live at **https://aditya-totade-portfolio.vercel.app**
 
-## How to open locally
-Double-click `index.html`, or right-click → Open With → your browser. Works fully offline.
-(To test with working relative paths from a terminal instead: `cd` into this folder and run `python -m http.server 8000`, then open `http://localhost:8000`.)
+The portfolio of a Mumbai-based business-systems consultant (Zoho One, process mapping, SOPs, Power BI, and research and policy writing). It is a single static page with no framework and no server: every claim on it is checked against source documents before it is published.
 
-## Files
-- `index.html` — the whole page: content, styles (in `<style>`, colour tokens on `:root`) and script. Since 2026-10-14 this is the "v2-1 converter" design from `../26_PORTFOLIO_REDESIGN/iterations/v2-1-converter/`, plus the share-preview, canonical, favicon and structured-data tags.
-- `assets/social-preview.png` — the link-preview image (still from the previous design).
-- `assets/Aditya_Totade_Resume.pdf` — résumé file; the current page does not link to it.
-- Work visuals (v14, 2026-10-15): `ark-as-is/ark-to-be`, `dhl-as-is/dhl-to-be` (process diagrams, `.webp` + `.jpg`), `gluck-story` (AI-assisted campaign visual) and `field-design.svg` (proposed design, not deployed). They appear in the Work cards and as before/after figures in each case study. `dhl-to-be` is cropped so the internal source-note footer does not show.
-- `styles.css`, `script.js` — left over from the previous design and no longer used. The previous page is kept in `../26_PORTFOLIO_REDESIGN/previous-live-site-v8/`.
+## How it is built
 
-## Booking form (v12)
-All "Book" buttons jump to `#book`. Step 1 is the site's own form (name, email, phone, company, service, notes). Step 2 embeds Calendly (`https://calendly.com/totadevaishali/30min`) with the details pre-filled; Calendly emails both sides and adds the event to the connected Google Calendar. The page listens for Calendly's `calendly.event_scheduled` message to show "Booked." The CSP allows frames from `https://calendly.com` only. `booking-backend/` (Apps Script) is no longer used.
+| Part | What it does |
+|---|---|
+| `index.html` | The whole site: content, CSS (design tokens on `:root`) and vanilla JavaScript in one file. Works offline. |
+| `assets/` | Images (WebP with JPEG fallbacks), the résumé, writing samples and one-page project briefs (PDF). |
+| `tools/stage_deploy.py` | Copies only the public files into a clean folder and writes `vercel.json` with security headers. The Content Security Policy allows each inline script by its SHA-256 hash, so the page runs no script it did not ship with. |
+| `tools/check.py` | Pre-deploy checks: every linked file exists, booking options match the booking-brief script, no internal notes or login-walled URLs, the résumé matches the canonical version, script hashes match the staged CSP. Exits non-zero on any failure. |
+| `booking-brief/` | A Google Apps Script that polls the Calendly API every 10 minutes and emails a one-page PDF prep brief for each new booking (service, the visitor's problem, relevant proof, five questions to ask). The API token lives in Script Properties, never in code. Setup steps are in `booking-brief/SETUP.md`. |
 
-## Updating content
-Edit the sections of `index.html` directly (`#services`, `#work`, `#approach`, `#about`, `#contact`). Follow `../26_PORTFOLIO_REDESIGN/research/` for look and wording. All "book a call" buttons share one `mailto:` link, marked `TODO`, to swap for a Zoho Bookings or Calendly link.
+**Booking flow.** The site's own form collects name, email, service and notes, validates them (length limits, a honeypot field for bots), then opens Calendly in an embedded frame with those details pre-filled. Calendly sends the invites; the page listens for Calendly's `event_scheduled` message to confirm.
 
-## Every claim on this site is evidence-gated
-Content here is sourced only from the current résumé (`02_RESUMES/Aditya_Totade_Business_Systems_AI_Resume_v4`) and `01_PROFILE/EVIDENCE_REGISTRY.csv`. Before adding a new claim, check it against `02_RESUMES/RESUME_MASTER_RULES.md` and `01_PROFILE/ZOHO_ATTRIBUTION_REVIEW.md` — in particular: never alter a date, describe ARK Meditech's Zoho One modules only at their documented status, always keep "projected" on the Gatorade trial-lift figure, and always keep the "self-directed/academic, not client-commissioned" label on the research case studies.
+**Security headers** (set in `vercel.json` at deploy time): strict CSP with hashed scripts and `frame-src` limited to Calendly, `X-Frame-Options: DENY`, `nosniff`, a strict referrer policy, a locked-down permissions policy and cross-origin opener isolation.
 
-## Contact links
-"Let's Discuss a Project" and the footer email button use `mailto:aditya.totade@gmail.com`. The phone button uses `tel:+919969384138`. Both work without any backend — the visitor's own mail/phone app handles them.
+**Quality bar.** Lighthouse scores 100 for accessibility, best practices and SEO. The layout is checked from 280px to 2560px wide for horizontal overflow, the page prints cleanly to PDF, and if any script fails the page falls back to a no-JavaScript view, so no content stays hidden.
 
-## Deployment
-Live at **https://aditya-totade-portfolio.vercel.app** (Vercel project `aditya-totade-portfolio`, deployed 2026-10-14). Deploy with `python tools/stage_deploy.py <new folder>`, then `vercel deploy --prod --yes --non-interactive` from that folder. The tool publishes only the public files (`.md` notes, logs, `booking-backend/` and `tools/` stay private) and writes `vercel.json` security headers whose CSP pins each inline script by hash, so always re-stage after editing `index.html`. Each deploy replaces the entire site.
+## Run it locally
 
-## Analytics (privacy-conscious recommendation, not yet installed)
-No analytics are installed on this site — nothing is tracking visits right now. If you want to see portfolio visits, referrers, case-study clicks, résumé downloads, and outbound clicks (contact/LinkedIn) without invasive tracking, **Vercel Web Analytics** is the natural fit since the site is already on Vercel: it's cookie-free, cookie-consent-banner-free under most privacy regimes, and adds with a single script tag once enabled in the Vercel dashboard (Project → Analytics → Enable). It has a free tier with a monthly event cap. This is a recommendation only — nothing is tracking visitors until you explicitly turn it on.
+```bash
+python -m http.server 8000
+# open http://localhost:8000
+```
+
+## Deploy
+
+```bash
+python tools/stage_deploy.py ../stage   # public files + vercel.json with CSP hashes
+python tools/check.py ../stage          # must report 0 fail
+cd ../stage && vercel deploy --prod --yes
+```
+
+Each deploy replaces the whole site, so always deploy the complete staged folder.
+
+## Content rules
+
+Every figure on the site traces to a source document, and each one is labelled for what it is: client work, an internship result (self-reported), an academic or self-directed project, a modelled projection, or a design that was not deployed. Group projects say so and give the team size. The political writing is self-directed, non-partisan and drafted with AI assistance, and every fact in it is listed with its source.
+
+## Built with
+
+Plain HTML, CSS and JavaScript; Python for the tooling; Google Apps Script for the booking brief; Vercel for hosting; Calendly for scheduling. Built and tested with Claude Code.
+
+© 2026 Aditya Totade. Text, images and documents may not be reused without permission.
