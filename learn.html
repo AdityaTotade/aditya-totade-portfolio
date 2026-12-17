@@ -44,13 +44,33 @@
   .btn-outline { background: transparent; color: var(--ink); border-color: rgba(0,0,0,.4); }
   .btn-outline:hover { background: rgba(0,0,0,.04); }
 
-  /* Header */
-  .top { border-bottom: 1px solid var(--line); }
-  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
-  .brand { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  /* Header (same menu as the main site; no script) */
+  .top { position: sticky; top: 0; z-index: 20; background: rgba(245,243,238,.94); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 14px; padding-bottom: 14px; }
+  .brand { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; white-space: nowrap; }
   .brand .mark { width: 28px; height: 28px; border-radius: 5px; background: var(--ink); color: #fff; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; }
-  .top nav a { margin-left: 22px; font-size: 15px; text-decoration: none; }
-  .top nav a:hover { text-decoration: underline; }
+  .site-nav { display: flex; gap: 28px; font-size: 15px; }
+  .site-nav a { text-decoration: none; position: relative; padding: 4px 0; opacity: .85; }
+  .site-nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 1px; background: currentColor; transform: scaleX(0); transition: transform .25s ease; }
+  .site-nav a:hover { opacity: 1; } .site-nav a:hover::after { transform: scaleX(1); }
+  .site-nav a.here { opacity: 1; color: var(--accent); font-weight: 500; }
+  .site-nav a.here::after { transform: scaleX(1); }
+  .top-right { display: flex; align-items: center; gap: 12px; }
+  .btn-sm { padding: 10px 16px; font-size: 14px; white-space: nowrap; }
+  .mnav { display: none; position: relative; }
+  .mnav summary { list-style: none; cursor: pointer; border: 1px solid rgba(0,0,0,.4); border-radius: 3px; padding: 9px 12px; font: 500 14px var(--sans); }
+  .mnav summary::-webkit-details-marker { display: none; }
+  .mnav, .mnav[open] { border: 0; padding: 0; max-width: none; }
+  .mnav summary::after, .mnav[open] summary::after { content: none; }
+  .mnav nav { position: absolute; right: 0; top: calc(100% + 10px); background: #fff; min-width: 220px; padding: 6px 20px; box-shadow: 0 12px 30px rgba(0,0,0,.12); border: 1px solid var(--line); }
+  .mnav nav a { display: block; padding: 12px 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+  .mnav nav a:last-child { border-bottom: 0; }
+  .mnav nav a[aria-current="page"] { color: var(--accent); font-weight: 500; }
+  .onpage { display: flex; flex-wrap: wrap; gap: 6px 18px; margin-top: 22px; font-size: 14px; }
+  .onpage span { color: var(--muted); }
+  .onpage a { color: var(--ink); text-underline-offset: 3px; }
+  .onpage a:hover { color: var(--accent); }
+  section[id], h2[id] { scroll-margin-top: 90px; }
 
   /* Hero */
   .hero { padding: 72px 0 64px; }
@@ -122,9 +142,17 @@
   .end .btn { background: #fff; color: var(--ink); border-color: #fff; }
   .end .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
   .end a.inline { color: #fff; }
-  footer { background: var(--ink); color: rgba(255,255,255,.6); font-size: 14px; padding: 24px 0 40px; }
-  footer a { color: rgba(255,255,255,.85); }
+  footer { background: var(--ink); color: rgba(255,255,255,.6); font-size: 14px; padding: 8px 0 32px; }
+  .foot { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 32px; padding-top: 40px; padding-bottom: 32px; border-top: 1px solid rgba(255,255,255,.12); }
+  .foot-brand { color: #fff; font-family: var(--serif); font-size: 22px; margin-bottom: 8px; }
+  .foot h3 { font: 600 12px var(--sans); letter-spacing: .14em; text-transform: uppercase; color: rgba(255,255,255,.5); margin-bottom: 12px; }
+  .foot a { display: block; color: rgba(255,255,255,.85); text-decoration: none; padding: 4px 0; }
+  .foot a:hover { color: #fff; text-decoration: underline; }
+  .foot-meta { display: flex; justify-content: space-between; gap: 16px; padding-top: 16px; border-top: 1px solid rgba(255,255,255,.12); }
+  .foot-meta a { color: rgba(255,255,255,.85); text-decoration: none; }
+  .foot-meta a:hover { text-decoration: underline; }
 
+  @media (max-width: 1100px) { .site-nav { gap: 20px; font-size: 14px; } }
   @media (max-width: 860px) {
     :root { --pad: 22px; }
     .hero { padding: 40px 0 48px; }
@@ -133,7 +161,9 @@
     section { padding: 52px 0; }
     ol.levels > li { grid-template-columns: 56px 1fr; }
     .num { font-size: 34px; }
-    .top nav a.hide-sm { display: none; }
+    .site-nav { display: none; }
+    .mnav { display: block; }
+    .foot { grid-template-columns: 1fr 1fr; }
     .session, .price-box { padding: 24px; }
   }
 </style>
@@ -143,12 +173,30 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/" title="Back to the main site"><span class="mark" aria-hidden="true">AT</span>Aditya Totade</a>
-    <nav aria-label="Page">
-      <a class="hide-sm" href="#levels">The five levels</a>
-      <a class="hide-sm" href="#price">Price</a>
-      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3ziS3yUk4KYh6fAe0M6YqUuZMUW2vH8TWTXCTADgm08NQCXyXT_GToyGUVe4q5gMxQ8YfIqvi-" target="_blank" rel="noopener">Book a call</a>
+    <a class="brand" href="/" title="Aditya Totade, main site"><span class="mark" aria-hidden="true">AT</span>Aditya Totade</a>
+    <nav class="site-nav" aria-label="Site">
+      <a href="/#services">Services</a>
+      <a href="/learn" class="here" aria-current="page">Learn AI</a>
+      <a href="/#work">Work</a>
+      <a href="/#research">Research</a>
+      <a href="/#about">About</a>
+      <a href="/#contact">Contact</a>
     </nav>
+    <div class="top-right">
+      <a class="btn btn-sm" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3ziS3yUk4KYh6fAe0M6YqUuZMUW2vH8TWTXCTADgm08NQCXyXT_GToyGUVe4q5gMxQ8YfIqvi-" target="_blank" rel="noopener">Book a call <span aria-hidden="true">&rarr;</span></a>
+      <details class="mnav">
+        <summary>Menu</summary>
+        <nav aria-label="Site (mobile)">
+          <a href="/">Home</a>
+          <a href="/#services">Services</a>
+          <a href="/learn" aria-current="page">Learn AI</a>
+          <a href="/#work">Work</a>
+          <a href="/#research">Research</a>
+          <a href="/#about">About</a>
+          <a href="/#contact">Contact</a>
+        </nav>
+      </details>
+    </div>
   </div>
 </header>
 
@@ -165,6 +213,7 @@
           <a class="btn btn-outline" href="assets/Aditya_Totade_Work_with_AI.pdf" download>Download the one-page sheet</a>
         </div>
         <p class="small">Free call, no pitch. Tell me what you want AI to do for you, and leave with one thing to try the same day.</p>
+        <p class="onpage"><span>On this page</span><a href="#how-title">How it works</a><a href="#levels">The five levels</a><a href="#price">Price</a><a href="#faq-title">Questions</a></p>
       </div>
       <figure class="portrait">
         <picture><source srcset="assets/aditya-about.webp" type="image/webp"><img src="assets/aditya-about.jpg" alt="Aditya Totade" width="480" height="600"></picture>
@@ -320,7 +369,13 @@
 </main>
 
 <footer>
-  <div class="wrap">Aditya Totade &middot; Mumbai &middot; <a href="mailto:aditya.totade@gmail.com">aditya.totade@gmail.com</a> &middot; <a href="/">Main site</a></div>
+  <div class="wrap foot">
+    <div><p class="foot-brand">Aditya Totade</p><p>Business-systems consultant and AI teacher. Mumbai, India &middot; open to remote.</p></div>
+    <div><h3>This course</h3><a href="#how-title">How it works</a><a href="#levels">The five levels</a><a href="#price">Price</a><a href="#faq-title">Questions</a><a href="assets/Aditya_Totade_Work_with_AI.pdf" download>One-page sheet (PDF)</a></div>
+    <div><h3>Portfolio</h3><a href="/#services">Services</a><a href="/#work">Work</a><a href="/#research">Research</a><a href="/#writing">Political writing</a><a href="/#about">About</a></div>
+    <div><h3>Contact</h3><a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3ziS3yUk4KYh6fAe0M6YqUuZMUW2vH8TWTXCTADgm08NQCXyXT_GToyGUVe4q5gMxQ8YfIqvi-" target="_blank" rel="noopener">Book a call</a><a href="mailto:aditya.totade@gmail.com">Email</a><a href="https://www.linkedin.com/in/aditya-totade-a5775a1b7/" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="wrap foot-meta"><a href="/">&larr; Back to the main site</a><a href="#main">Back to top &uarr;</a></div>
 </footer>
 </body>
 </html>
