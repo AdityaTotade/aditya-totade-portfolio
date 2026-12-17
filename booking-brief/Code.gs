@@ -21,16 +21,16 @@ var PLAYBOOK = {
     proof: 'DHL Express India internship: workflow redesign (+17% productivity), DHL and Blue Dart SOPs (+30% classification accuracy, -20% misrouting delays), a further -20% in overall delivery delays. Results as reported.',
     questions: ['Walk me through the process step by step, as it really runs today.', 'Where does work wait, and who is it waiting on?', 'Which handoff causes the most rework or complaints?', 'What is written down, and what lives in one person\'s head?', 'How would we know in 90 days that it got better?']
   },
-  'AI Integration & Business Automation': {
-    proof: 'ARK Meditech: AI integrated into Zoho CRM (written recommendation). AI Operations Manager prototype for an Allo Innoware hiring assignment (prototype, not deployed). Principle: AI interprets, rules validate, humans approve.',
+  'AI Architecture, Agents & Automation': {
+    proof: 'Own Claude agent system (own use, 2026): 24 agents and 8 skills with scripts and review gates. ARK Meditech: AI integrated into the client CRM (written recommendation). AI Operations Manager prototype for an Allo Innoware hiring assignment (prototype, not deployed). Principle: AI interprets, rules validate, humans approve.',
     questions: ['Which tasks repeat every day or week, and how long do they take?', 'What decisions in those tasks need a person to approve?', 'What tools and data do these tasks touch today?', 'What has been tried with AI already, and what went wrong?', 'What would be unacceptable if the automation made a mistake?']
   },
-  'Zoho CRM & Zoho One Implementation': {
-    proof: 'ARK Meditech: Zoho CRM configured end to end (paid in full, written recommendation), then a Zoho One rollout: about 980 customer and vendor records migrated from Tally to Zoho Books and reconciled; Analytics dashboards and a Creator delivery app (piloted).',
-    questions: ['Which Zoho apps are you on today, and on which plan?', 'Where do leads come from, and what happens to them in the first 48 hours?', 'Is accounting in Tally or Books, and how clean is the data?', 'Who will own the CRM day to day?', 'Which report does leadership want first?']
+  'AI Teaching: Work with AI': {
+    proof: 'Five-level one-to-one course (Rs 9,999; founding Rs 7,500 for the first three, for a testimonial; money back if Session 1 is not useful). Taught from his own Claude Code system (24 agents, 8 skills, review gates) and Career Pivot Coach (live hackathon app). No certificate.',
+    questions: ['What do you do day to day, and where does it eat your time?', 'Have you used ChatGPT or Claude already? What worked and what did not?', 'Which track fits you: marketing, logistics and supply chain, or research and current affairs?', 'Do you want to build something of your own by the end? What?', 'Online or in person, and which language: English, Hindi or Marathi?']
   },
   'Data Analytics & Power BI': {
-    proof: 'DHL Express India: manual reporting replaced with live Power BI dashboards, validated through UAT. ARK Meditech: executive, vendor-analysis and migration-control dashboards in Zoho Analytics.',
+    proof: 'DHL Express India: manual reporting replaced with live Power BI dashboards, validated through UAT. ARK Meditech: executive and vendor-analysis dashboards built during the CRM rollout.',
     questions: ['Which decisions should this dashboard support?', 'Where does the data live today, and who updates it?', 'How long does the current report take to build each week?', 'Which numbers do people argue about?', 'Who will look at it, and how often?']
   },
   'Market Research & Business Strategy': {

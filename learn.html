@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Work with AI · a five-level course by Aditya Totade</title>
+<meta name="description" content="Learn Claude and Claude Code one-to-one, on your own work, from basics to building your own agent system. Five levels, taught through real stories, in English, Hindi or Marathi. No certificate: you are here to learn.">
+<meta name="author" content="Aditya Totade">
+<link rel="canonical" href="https://aditya-totade-portfolio.vercel.app/learn">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Work with AI · a five-level course by Aditya Totade">
+<meta property="og:description" content="Claude and Claude Code for people who don't code, learned live on your own work. Five levels, one-to-one, from Mumbai.">
+<meta property="og:url" content="https://aditya-totade-portfolio.vercel.app/learn">
+<meta property="og:image" content="https://aditya-totade-portfolio.vercel.app/assets/social-preview.png">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2220%22 fill=%22%231b1915%22/><text x=%2250%22 y=%2266%22 font-size=%2255%22 font-family=%22Georgia,serif%22 fill=%22%23f4efe6%22 text-anchor=%22middle%22>A</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0b0b0b; --cream: #f5f3ee; --paper: #fffdf9; --line: rgba(0,0,0,.12);
+    --muted: rgba(0,0,0,.6); --accent: #08875f; --mint: #d2f5e6;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+    --max: 1120px; --pad: 40px;
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--cream); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-font-smoothing: antialiased; }
+  a { color: inherit; }
+  img { max-width: 100%; display: block; }
+  h1, h2, h3 { font-family: var(--serif); font-weight: normal; margin: 0; letter-spacing: -0.01em; }
+  p { margin: 0 0 1em; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .skip-link { position: absolute; left: 16px; top: -60px; background: #fff; padding: 10px 14px; z-index: 10; }
+  .skip-link:focus { top: 12px; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+  .eyebrow { font-size: 12px; letter-spacing: .16em; text-transform: uppercase; font-weight: 600; color: var(--accent); margin: 0 0 14px; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 3px; font: 500 15px/1.2 var(--sans);
+         background: var(--ink); color: #fff; text-decoration: none; border: 1px solid var(--ink); }
+  .btn:hover { background: #262626; }
+  .btn-outline { background: transparent; color: var(--ink); border-color: rgba(0,0,0,.4); }
+  .btn-outline:hover { background: rgba(0,0,0,.04); }
+
+  /* Header */
+  .top { border-bottom: 1px solid var(--line); }
+  .top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; padding-bottom: 18px; }
+  .brand { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .brand .mark { width: 28px; height: 28px; border-radius: 5px; background: var(--ink); color: #fff; display: inline-grid; place-items: center; font-size: 12px; font-weight: 700; }
+  .top nav a { margin-left: 22px; font-size: 15px; text-decoration: none; }
+  .top nav a:hover { text-decoration: underline; }
+
+  /* Hero */
+  .hero { padding: 72px 0 64px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.35fr .9fr; gap: 64px; align-items: end; }
+  .hero h1 { font-size: clamp(40px, 5.4vw, 66px); line-height: 1.05; margin-bottom: 24px; }
+  .hero h1 em { color: var(--accent); }
+  .lede { font-size: 20px; color: #333; max-width: 36em; }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 14px; }
+  .small { font-size: 14px; color: var(--muted); }
+  figure { margin: 0; }
+  .portrait img { width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; object-position: 2% 0%; filter: saturate(.92); }
+  figcaption { font-family: var(--serif); font-style: italic; font-size: 15px; color: #555; margin-top: 10px; }
+
+  /* Sections */
+  section { padding: 72px 0; border-top: 1px solid var(--line); }
+  .split { display: grid; grid-template-columns: 280px 1fr; gap: 56px; }
+  .split h2 { font-size: 32px; line-height: 1.15; }
+  .prose { max-width: 40em; }
+  .prose p { font-size: 18px; }
+
+  .quote { font-family: var(--serif); font-style: italic; font-size: clamp(24px, 3vw, 34px); line-height: 1.3; max-width: 30em;
+           border-left: 3px solid var(--accent); padding-left: 28px; margin: 0; }
+  .quote cite { display: block; font: normal 15px var(--sans); color: var(--muted); margin-top: 14px; }
+
+  ul.plain { list-style: none; padding: 0; margin: 0; }
+  .who li { padding: 16px 0; border-bottom: 1px solid var(--line); font-size: 18px; }
+  .who li:first-child { padding-top: 0; }
+  .who b { font-weight: 600; }
+
+  ol.steps { list-style: none; counter-reset: s; padding: 0; margin: 0; }
+  ol.steps li { counter-increment: s; display: grid; grid-template-columns: 56px 1fr; padding: 0 0 22px; font-size: 18px; }
+  ol.steps li::before { content: counter(s); font-family: var(--serif); font-size: 30px; line-height: 1; color: var(--accent); }
+  ol.steps b { display: block; font-weight: 600; margin-bottom: 2px; }
+
+  ol.levels { list-style: none; padding: 0; margin: 0; }
+  ol.levels > li { display: grid; grid-template-columns: 84px 1fr; padding: 28px 0; border-bottom: 1px solid var(--line); }
+  ol.levels > li:first-child { padding-top: 0; }
+  .num { font-family: var(--serif); font-size: 44px; line-height: 1; color: var(--accent); }
+  ol.levels h3 { font-size: 26px; margin-bottom: 8px; }
+  ol.levels p { color: #333; margin-bottom: .6em; }
+  .story { font-family: var(--serif); font-style: italic; color: #444; }
+  .tracks { margin: 8px 0 0; padding-left: 18px; color: #333; }
+  .tracks li { margin-bottom: 6px; }
+
+  .session { background: var(--paper); border: 1px solid var(--line); padding: 32px 36px; max-width: 40em; }
+  .session p:last-child { margin-bottom: 0; }
+
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+  .hero .wrap > *, .split > *, .about-grid > *, ol.levels > li > div { min-width: 0; overflow-wrap: break-word; }
+  .proof li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .proof li:last-child { border-bottom: 0; }
+
+  .price-box { background: var(--paper); border-left: 4px solid var(--accent); padding: 32px 36px; max-width: 34em; }
+  .price { font-family: var(--serif); font-size: 56px; line-height: 1; margin-bottom: 10px; }
+  .get li { padding: 8px 0 8px 22px; position: relative; }
+  .get li::before { content: "\2014"; position: absolute; left: 0; color: var(--accent); }
+  .note { font-size: 15px; color: var(--muted); margin-top: 18px; max-width: 34em; }
+
+  details { border-bottom: 1px solid var(--line); padding: 18px 0; max-width: 44em; }
+  summary { cursor: pointer; font-family: var(--serif); font-size: 21px; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; float: right; color: var(--accent); font-family: var(--sans); }
+  details[open] summary::after { content: "\2013"; }
+  details p { margin: 10px 0 0; color: #333; }
+
+  .end { background: var(--ink); color: #fff; border-top: 0; }
+  .end h2 { font-size: clamp(32px, 4vw, 48px); line-height: 1.1; max-width: 18em; margin-bottom: 18px; }
+  .end p { color: rgba(255,255,255,.78); max-width: 36em; }
+  .end .btn { background: #fff; color: var(--ink); border-color: #fff; }
+  .end .btn-outline { background: transparent; color: #fff; border-color: rgba(255,255,255,.6); }
+  .end a.inline { color: #fff; }
+  footer { background: var(--ink); color: rgba(255,255,255,.6); font-size: 14px; padding: 24px 0 40px; }
+  footer a { color: rgba(255,255,255,.85); }
+
+  @media (max-width: 860px) {
+    :root { --pad: 22px; }
+    .hero { padding: 40px 0 48px; }
+    .hero .wrap, .split, .about-grid { grid-template-columns: 1fr; gap: 28px; }
+    .portrait { max-width: 320px; }
+    section { padding: 52px 0; }
+    ol.levels > li { grid-template-columns: 56px 1fr; }
+    .num { font-size: 34px; }
+    .top nav a.hide-sm { display: none; }
+    .session, .price-box { padding: 24px; }
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to main content</a>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="/" title="Back to the main site"><span class="mark" aria-hidden="true">AT</span>Aditya Totade</a>
+    <nav aria-label="Page">
+      <a class="hide-sm" href="#levels">The five levels</a>
+      <a class="hide-sm" href="#price">Price</a>
+      <a href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3ziS3yUk4KYh6fAe0M6YqUuZMUW2vH8TWTXCTADgm08NQCXyXT_GToyGUVe4q5gMxQ8YfIqvi-" target="_blank" rel="noopener">Book a call</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Work with AI &middot; a course by Aditya Totade &middot; Mumbai</p>
+        <h1>Learn to think with AI. <em>Then make it work for you.</em></h1>
+        <p class="lede">Five levels, one-to-one, from your first real conversation with Claude to an agent system of your own. Taught through stories from real work, on your own tasks, in English, Hindi or Marathi.</p>
+        <div class="cta">
+          <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3ziS3yUk4KYh6fAe0M6YqUuZMUW2vH8TWTXCTADgm08NQCXyXT_GToyGUVe4q5gMxQ8YfIqvi-" target="_blank" rel="noopener">Book a free 20-minute call <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn btn-outline" href="assets/Aditya_Totade_Work_with_AI.pdf" download>Download the one-page sheet</a>
+        </div>
+        <p class="small">Free call, no pitch. Tell me what you want AI to do for you, and leave with one thing to try the same day.</p>
+      </div>
+      <figure class="portrait">
+        <picture><source srcset="assets/aditya-about.webp" type="image/webp"><img src="assets/aditya-about.jpg" alt="Aditya Totade" width="480" height="600"></picture>
+        <figcaption>Aditya Totade, Mumbai. I teach what I use every day.</figcaption>
+      </figure>
+    </div>
+  </div>
+
+  <section aria-label="Why this course is different">
+    <div class="wrap">
+      <blockquote class="quote">
+        <p>No certificate. You are here to learn. I teach you how to think first, then how to make AI do real work, truthfully, including the parts that don&rsquo;t work.</p>
+        <cite>How I teach</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <section aria-labelledby="who-title">
+    <div class="wrap split">
+      <h2 id="who-title">Who it&rsquo;s for</h2>
+      <ul class="plain who">
+        <li><b>Founders and small-business owners</b> who keep hearing &ldquo;use AI&rdquo; and want to know what it can do for their own week, not someone else&rsquo;s demo.</li>
+        <li><b>People in marketing, operations, logistics and supply chain</b> who want AI to take over the repetitive part of the job: drafts, follow-ups, reports, summaries.</li>
+        <li><b>Students, researchers and anyone who reads the news for a living</b> and is tired of the noise: what is true, what is hype, and how to check.</li>
+        <li><b>Anyone who wants to build something of their own</b> with AI, whether a side project, a small tool or a new venture, and wants someone beside them while they do it.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section aria-labelledby="how-title">
+    <div class="wrap split">
+      <h2 id="how-title">How it works</h2>
+      <ol class="steps">
+        <li><span><b>A free 20-minute call.</b> You tell me what you do and what you want AI to do for you. I tell you honestly whether this course fits.</span></li>
+        <li><span><b>Five live sessions, on your own work.</b> About 90 minutes each, online or in person in Mumbai. One level per session, at your pace.</span></li>
+        <li><span><b>Then you build.</b> You leave with one working workflow, the recordings and my notes, and my help as you start something of your own.</span></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="levels" aria-labelledby="levels-title">
+    <div class="wrap split">
+      <div>
+        <h2 id="levels-title">The five levels</h2>
+        <p class="small" style="margin-top:14px">From the basics to running your own agents, MCPs included. Every level is taught with a story from real work first, then done on your screen.</p>
+      </div>
+      <ol class="levels">
+        <li><span class="num">01</span><div>
+          <h3>Think in the age of AI</h3>
+          <p>Why does the same question get a brilliant answer for one person and nonsense for another? We start there: how these models work in plain words, what they are good and bad at, and how to cut through the noise online.</p>
+          <p class="story">You stop asking &ldquo;can AI do this?&rdquo; and start asking &ldquo;which part of this should AI do?&rdquo;</p>
+        </div></li>
+        <li><span class="num">02</span><div>
+          <h3>Claude for everyday work</h3>
+          <p>Turn a messy WhatsApp thread, a PDF and a spreadsheet into one clear decision, written in your own voice. Prompts that work, projects, files, and how to check what comes back.</p>
+          <p class="story">A shop owner pastes in a month of supplier messages and gets back one page: who is late, who owes what, what to say to each.</p>
+        </div></li>
+        <li><span class="num">03</span><div>
+          <h3>AI in your field</h3>
+          <p>We pick one track and go deep on the work you actually do:</p>
+          <ul class="tracks">
+            <li><b>Marketing:</b> research, posts and ads that sound like you, not like everyone else using AI.</li>
+            <li><b>Logistics and supply chain:</b> delays, SOPs, vendor follow-ups and weekly reports. I interned in operations analytics at DHL Express India, so these examples come from real work.</li>
+            <li><b>Research and current affairs:</b> reading fast, fact-checking every claim against its source, and writing briefs you can stand behind.</li>
+          </ul>
+        </div></li>
+        <li><span class="num">04</span><div>
+          <h3>Claude Code, MCPs and skills</h3>
+          <p>Install Claude Code, connect it to Gmail, Drive and the web through MCPs, and teach it a skill it repeats the same way every time. No coding background needed; I take you through every step.</p>
+          <p class="story">The weekly report you build by hand every Monday becomes one command.</p>
+        </div></li>
+        <li><span class="num">05</span><div>
+          <h3>Agent harnessing, then build your own</h3>
+          <p>I run my own agent system in front of you and show you what broke and how I fixed it: instructions, agents, review gates, scheduled runs. Then we plan what you will build, a project, a side business or your own venture, and I support you while you start.</p>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section aria-labelledby="session-title">
+    <div class="wrap split">
+      <h2 id="session-title">What a session looks like</h2>
+      <div class="session">
+        <p>You open your laptop and we pick one real task from your week. I explain the idea behind it with a story, usually something that went wrong for me first, and then we solve your task together on your screen.</p>
+        <p>You keep the recording and my notes, and you leave with something that works. Between sessions you try it on your own; the next session starts with what happened.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="about-title">
+    <div class="wrap split">
+      <h2 id="about-title">Who&rsquo;s teaching</h2>
+      <div class="about-grid">
+        <div class="prose">
+          <p>I&rsquo;m Aditya. I run my working day on a Claude Code system I built: each morning it researches, drafts and reports, and nothing goes out until I have checked it.</p>
+          <p>My background is business more than code: a PGDM in Business Design from WeSchool and a B.E. in IT. That is why I explain AI the way a business person needs it, starting from the problem, not the tool.</p>
+        </div>
+        <ul class="plain proof">
+          <li><b>My own agent system</b>, in daily use since 2026: 24 agents and 8 skills, with scripts and review gates. This is what you see in Level 5.</li>
+          <li><b>Career Pivot Coach</b>, Oct 2026: a live AI web app built with a teammate at the Agentic AI Hackathon (The Product Space).</li>
+          <li><b>Client work</b>: a CRM rollout with AI integration for a medical-gases distributor, and growth strategy for a bistro.</li>
+          <li><a href="/">See the full portfolio &rarr;</a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="price" aria-labelledby="price-title">
+    <div class="wrap split">
+      <h2 id="price-title">Price</h2>
+      <div>
+        <div class="price-box">
+          <p class="price">&#8377;9,999</p>
+          <p>for all five levels, one learner.</p>
+          <ul class="plain get">
+            <li>Five live sessions, about 90 minutes each, online or in person</li>
+            <li>Recorded lessons and every session recording</li>
+            <li>My notes for each level, yours to keep</li>
+            <li>One working workflow, built on your own task</li>
+            <li>Help starting something of your own afterwards</li>
+          </ul>
+          <p style="margin:18px 0 0"><b>Money back if Session 1 isn&rsquo;t useful to you.</b> Just tell me.</p>
+        </div>
+        <p class="note">This course is new, so there are no testimonials here yet. The first three learners pay &#8377;7,500 instead, in return for a short, honest testimonial after Level 5. Teams: ask on the call.</p>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="faq-title">
+    <div class="wrap split">
+      <h2 id="faq-title">Questions</h2>
+      <div>
+        <details><summary>Do I need to know how to code?</summary><p>No. Levels 1 to 3 need none, and I take you through Claude Code step by step in Level 4.</p></details>
+        <details><summary>What do I need?</summary><p>A laptop and a Claude account. The free plan covers Levels 1 to 3; Level 4 needs a paid plan, and I tell you which one before you pay for anything.</p></details>
+        <details><summary>Do I get a certificate?</summary><p>No. You are here to learn, and what you leave with is a workflow that works and the ability to build the next one yourself.</p></details>
+        <details><summary>Which language are the sessions in?</summary><p>English, Hindi or Marathi, or a mix. Whatever you think in.</p></details>
+        <details><summary>Can I take it in person?</summary><p>Yes, in Mumbai. Online works just as well; every session is recorded either way.</p></details>
+      </div>
+    </div>
+  </section>
+
+  <section class="end" aria-labelledby="end-title">
+    <div class="wrap">
+      <h2 id="end-title">Start with a free 20-minute call.</h2>
+      <p>Tell me what you want AI to do for you. If the course fits, we fix a date for Level 1. If it doesn&rsquo;t, you still leave with one thing to try the same day.</p>
+      <div class="cta">
+        <a class="btn" href="https://calendar.google.com/calendar/appointments/schedules/AcZssZ3ziS3yUk4KYh6fAe0M6YqUuZMUW2vH8TWTXCTADgm08NQCXyXT_GToyGUVe4q5gMxQ8YfIqvi-" target="_blank" rel="noopener">Pick a slot <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn btn-outline" href="mailto:aditya.totade@gmail.com?subject=Work%20with%20AI">Email me instead</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">Aditya Totade &middot; Mumbai &middot; <a href="mailto:aditya.totade@gmail.com">aditya.totade@gmail.com</a> &middot; <a href="/">Main site</a></div>
+</footer>
+</body>
+</html>

@@ -2,7 +2,7 @@
 
 Live at **https://aditya-totade-portfolio.vercel.app**
 
-The portfolio of a Mumbai-based business-systems consultant (Zoho One, process mapping, SOPs, Power BI, and research and policy writing). It is a single static page with no framework and no server: every claim on it is checked against source documents before it is published.
+The portfolio of a Mumbai-based business-systems consultant (Claude agent workflows, AI teaching, process mapping, SOPs, Power BI, and research and policy writing). It is a static site (index.html plus learn.html, the teaching page) with no framework and no server: every claim on it is checked against source documents before it is published.
 
 ## How it is built
 

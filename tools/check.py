@@ -21,7 +21,7 @@ from stage_deploy import script_hashes  # noqa: E402  same hashing the deploy us
 
 PROD = 'https://aditya-totade-portfolio.vercel.app/'
 # The canonical résumé. Update this line whenever a new résumé version becomes canonical.
-RESUME_MASTER = SITE.parent / '02_RESUMES' / 'Aditya_Totade_Business_Systems_AI_Resume_v4_5.pdf'
+RESUME_MASTER = SITE.parent / '02_RESUMES' / 'Aditya_Totade_Business_Systems_AI_Resume_v4_8.pdf'
 RESUME_SITE = SITE / 'assets' / 'Aditya_Totade_Resume.pdf'
 # Phrases that must never ship (mistake log 2026-10-14 / 2026-10-15).
 BANNED = {
