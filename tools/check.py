@@ -136,10 +136,32 @@ def check_head(page):
     report('FAIL' if problems else 'PASS', 'Page head', '; '.join(problems))
 
 
+def check_onepagers(page):
+    """Unlisted per-company one-pagers in for/: hidden from search, no inline script (CSP), files exist."""
+    pages = sorted((SITE / 'for').glob('*.html')) if (SITE / 'for').is_dir() else []
+    sitemap = (SITE / 'sitemap.xml').read_text(encoding='utf-8')
+    problems = []
+    for f in pages:
+        text = f.read_text(encoding='utf-8')
+        name = f.name
+        if 'name="robots" content="noindex' not in text:
+            problems.append(f'{name}: no noindex')
+        if re.search(r'<script(?![^>]*\bsrc=)[^>]*>', text):
+            problems.append(f'{name}: inline script (blocked by CSP)')
+        if f'/for/{f.stem}' in sitemap:
+            problems.append(f'{name}: listed in sitemap.xml')
+        for ref in re.findall(r'(?:href|src)="/((?:assets)/[^"#?]+)"', text):
+            if not (SITE / ref).is_file():
+                problems.append(f'{name}: missing {ref}')
+        hits = [why for pattern, why in BANNED.items() if re.search(pattern, text)]
+        problems += [f'{name}: {h}' for h in hits]
+    report('FAIL' if problems else 'PASS', 'One-pagers (for/)', '; '.join(problems) or f'{len(pages)} page(s)')
+
+
 def main():
     staged = sys.argv[1] if len(sys.argv) > 1 else None
     page = (SITE / 'index.html').read_text(encoding='utf-8')
-    for check in (check_assets, check_services, check_urls, check_banned, check_resume, check_head):
+    for check in (check_assets, check_services, check_urls, check_banned, check_resume, check_head, check_onepagers):
         check(page)
     check_scripts(page, staged)
     fails, warns = results.count('FAIL'), results.count('WARN')

@@ -16,7 +16,7 @@ import sys
 from pathlib import Path
 
 SITE = Path(__file__).resolve().parent.parent
-PUBLIC = ['index.html', 'learn.html', 'robots.txt', 'sitemap.xml', 'assets']   # nothing else is ever published
+PUBLIC = ['index.html', 'learn.html', 'robots.txt', 'sitemap.xml', 'assets', 'for']   # nothing else is ever published; for/ = unlisted per-company one-pagers
 FRAME_HOSTS = 'https://calendly.com'   # booking calendar is embedded from Calendly
 
 
