@@ -166,6 +166,15 @@
     .foot { grid-template-columns: 1fr 1fr; }
     .session, .price-box { padding: 24px; }
   }
+  /* Small phones: brand, "Book a call" and "Menu" must fit in one row without widening the page */
+  @media (max-width: 480px) {
+    .top .wrap { gap: 10px; }
+    .top-right { gap: 8px; }
+    .btn-sm { padding: 8px 11px; font-size: 13px; }
+    .btn-sm span { display: none; }
+    .mnav summary { padding: 8px 10px; font-size: 13px; }
+  }
+  @media (max-width: 360px) { .brand .mark { display: none; } }
 </style>
 </head>
 <body>
